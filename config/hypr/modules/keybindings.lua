@@ -54,6 +54,8 @@ hl.bind(mainMod .. " + F",         hl.dsp.window.fullscreen({ mode = "maximized"
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen()                               )
 hl.bind(mainMod .. " + D",         hl.dsp.exec_cmd("pkill " .. Menu .. " || " .. Launchmenu))
 
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pin())
+
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("pkill slurp || grim -g \"$(slurp)\" - | wl-copy"))
 hl.bind("CONTROL + PRINT",     hl.dsp.exec_cmd("pkill slurp || grim -g \"$(slurp)\" - | swappy -f -"))
 hl.bind("PRINT",               hl.dsp.exec_cmd("grim -c - | wl-copy"))

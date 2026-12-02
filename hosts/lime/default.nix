@@ -7,11 +7,13 @@
     ../common/global
 
     ../common/optional/hyprland.nix
+    ../common/optional/waydroid.nix
 
   ];
 
   programs.virt-manager.enable = true;
   users.groups.libvirtd.members = ["uther"];
+
   virtualisation.libvirtd.enable = true;
   virtualisation.spiceUSBRedirection.enable = true;
 
@@ -20,6 +22,12 @@
 
   services.getty = {
     autologinUser = "uther";
+  };
+
+  services.logind = {
+    lidSwitch = "ignore";
+    lidSwitchExternalPower = "ignore";
+    lidSwitchDocked = "ignore";
   };
 
   users.users.uther = {
