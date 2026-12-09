@@ -17,6 +17,7 @@ let
       vscode-langservers-extracted
       kdePackages.qtdeclarative
       arduino-language-server
+      tailwindcss-language-server
 
       basedpyright
 

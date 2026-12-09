@@ -38,6 +38,13 @@
     };
 
     profiles.uther = {
+      settings = {
+        "network.trr.mode" = 3;
+        "network.trr.uri" = "https://mozilla.cloudflare-dns.com/dns-query";
+        "network.dns.echconfig.enabled" = true;
+        "network.dns.http3_echconfig.enabled" = true;
+      };
+
       spacesForce = true;
       spaces = {
         "Personal" = {

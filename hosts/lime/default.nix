@@ -8,6 +8,7 @@
 
     ../common/optional/hyprland.nix
     ../common/optional/waydroid.nix
+    ../common/optional/claoudflare-warp.nix
 
   ];
 
@@ -17,8 +18,16 @@
   virtualisation.libvirtd.enable = true;
   virtualisation.spiceUSBRedirection.enable = true;
 
-  networking.hostName = "lime-nixos";
-  networking.firewall.allowedTCPPorts = [ 5900 ];
+  networking = {
+    hostName = "lime-nixos";
+    firewall.allowedTCPPorts = [ 5900 ];
+    nameservers = [ "1.1.1.1" "1.0.0.1" ];
+
+    networkmanager = {
+      insertNameservers = ["1.1.1.1" "1.0.0.1"];
+      wifi.powersave = false;
+    };
+  };
 
   services.getty = {
     autologinUser = "uther";
